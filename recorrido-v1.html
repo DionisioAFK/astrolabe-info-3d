@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Astrolabe Info · Recorrido 3D: Canadá y Quebec explicados en claro</title>
+<meta name="description" content="Recorrido 3D por Astrolabe Info: inmigración, vida en Quebec, dinero y vivienda, y aprendizaje, en español claro y con fuentes oficiales.">
+<link rel="canonical" href="https://dionisioafk.github.io/astrolabe-info-3d/recorrido-v1.html">
+<meta name="robots" content="index,follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0A1626">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Astrolabe Info">
+<meta property="og:locale" content="es_LA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Astrolabe Info · Recorrido 3D">
+<meta property="og:description" content="Canadá y Quebec explicados en claro, en un recorrido 3D con fuentes oficiales.">
+<meta property="og:url" content="https://dionisioafk.github.io/astrolabe-info-3d/recorrido-v1.html">
+<link rel="stylesheet" href="recorrido-v1.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<canvas id="lienzo" aria-hidden="true"></canvas>
+<div id="progreso" aria-hidden="true"></div>
+<div id="carga" aria-hidden="true"><span>ASTROLABE</span><i></i></div>
+
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Astrolabe Info, ir al sitio clásico">
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" stroke-width="4"/><circle cx="50" cy="50" r="32" stroke-width="2"/>
+      <path d="M50 12 L57 50 L50 88 L43 50 Z" fill="#ff5a6e" stroke="none"/><line x1="12" y1="50" x2="88" y2="50" stroke-width="2"/>
+    </svg>
+    <span>Astrolabe</span>
+  </a>
+  <p class="estado" id="indicador" aria-live="off">01 / 06 · Portada</p>
+  <a class="clasico" href="inmersivo.html">Ver la casa 3D</a>
+</header>
+
+<nav class="dots" aria-label="Secciones del recorrido">
+  <a href="#portada" class="on"><span>Portada</span></a>
+  <a href="#inmigracion"><span>Inmigración</span></a>
+  <a href="#quebec"><span>Vivir en Quebec</span></a>
+  <a href="#dinero"><span>Dinero y vivienda</span></a>
+  <a href="#aprende"><span>Aprende</span></a>
+  <a href="#cierre"><span>Empieza aquí</span></a>
+</nav>
+
+<div id="sin-webgl" class="aviso" hidden>
+  <p>Tu navegador o dispositivo no puede mostrar gráficos 3D. El sitio normal funciona igual.</p>
+  <a class="btn" href="index.html">Ir a Astrolabe Info</a>
+</div>
+
+<main id="contenido">
+
+  <!-- 1. PORTADA -->
+  <section class="sec" id="portada" data-sec="portada" data-lado="izq" data-label="Portada">
+    <div class="marco"><div class="panel">
+      <p class="kick">Canadá y Quebec · en español claro</p>
+      <h1>Una brújula para empezar de cero.</h1>
+      <p class="lead">Cambios migratorios, vida cotidiana y dinero explicados con fuentes oficiales y fecha de revisión. Para quien llega y para quien ya vive aquí.</p>
+      <div class="acciones">
+        <a class="btn" href="#inmigracion">Comenzar el recorrido <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
+        <a class="btn sec2" href="inmersivo.html">Ver la casa 3D</a>
+      </div>
+      <p class="pista">Desliza para explorar</p>
+    </div></div>
+  </section>
+
+  <!-- 2. INMIGRACIÓN -->
+  <section class="sec" id="inmigracion" data-sec="inmigracion" data-lado="der" data-label="Inmigración">
+    <div class="marco"><div class="panel">
+      <p class="kick">01 · Inmigración</p>
+      <h2>Cuatro pasos hacia la puerta.</h2>
+      <p class="lead">Qué cambió, qué preparar y dónde pedir ayuda sin pagar. Cada paso lleva a una guía con fuentes.</p>
+      <ul class="opciones">
+        <li><a class="op" href="guias/entrada-expres-3-noviembre-2026.html"><span class="n">1</span><span class="t"><strong>Entiende los cambios</strong><small>Express Entry desde el 3 de noviembre de 2026</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+        <li><a class="op" href="guias/primer-mes-quebec.html"><span class="n">2</span><span class="t"><strong>Prepara tu llegada</strong><small>Qué hacer en tu primer mes en Quebec</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+        <li><a class="op" href="ayuda-gratuita.html"><span class="n">3</span><span class="t"><strong>Busca ayuda gratuita</strong><small>Organismos y servicios sin costo</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+        <li><a class="op" href="index.html#inmigracion"><span class="n">4</span><span class="t"><strong>Ver todas las guías</strong><small>El tema completo en el sitio</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <!-- 3. VIVIR EN QUEBEC -->
+  <section class="sec" id="quebec" data-sec="quebec" data-lado="izq" data-label="Vivir en Quebec">
+    <div class="marco"><div class="panel">
+      <p class="kick">02 · Vivir en Quebec</p>
+      <h2>El primer mes, sin sorpresas.</h2>
+      <p class="lead">Seguro de salud, arriendo, banco, transporte. Lo que casi nadie explica con calma.</p>
+      <ul class="opciones">
+        <li><a class="op" href="guias/primer-mes-quebec.html"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#map-pin"/></svg></span><span class="t"><strong>Guía del primer mes</strong><small>Salud, vivienda y trámites en orden</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+        <li><a class="op" href="ayuda-gratuita.html"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#life-buoy"/></svg></span><span class="t"><strong>Ayuda gratuita</strong><small>A quién acudir según tu situación</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+        <li><a class="op" href="index.html#quebec"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#book-open"/></svg></span><span class="t"><strong>Más sobre Quebec</strong><small>Temas de vida cotidiana</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <!-- PAUSA 1 · publicidad -->
+  <section class="sec pausa" id="pausa-1" data-sec="pausa1" data-lado="centro" data-label="Pausa">
+    <div class="marco"><aside class="panel panel-ad" aria-label="Publicidad">
+      <p class="kick">Un respiro</p>
+      <div class="ad" data-ad-slot="PENDIENTE-1" data-ad-format="rectangle">
+        <span class="ad-tag">Publicidad</span>
+        <div class="ad-caja"><span>Espacio reservado · Google AdSense</span></div>
+      </div>
+      <p class="nota">Los anuncios ayudan a mantener Astrolabe Info gratis. Sigue bajando para continuar.</p>
+    </aside></div>
+  </section>
+
+  <!-- 4. DINERO Y VIVIENDA -->
+  <section class="sec oscuro" id="dinero" data-sec="dinero" data-lado="der" data-label="Dinero y vivienda">
+    <div class="marco"><div class="panel">
+      <p class="kick">03 · Dinero y vivienda</p>
+      <h2>Los números que importan.</h2>
+      <p class="lead">Cifras oficiales, cada una con su fuente.</p>
+      <ul class="datos">
+        <li><strong>3 meses</strong><span>Espera máxima de la RAMQ para quienes llegan de otro país.</span><a href="https://www.ramq.gouv.qc.ca/en/definition/waiting-period" rel="noopener noreferrer">Fuente: RAMQ</a></li>
+        <li><strong>3,1 %</strong><span>Porcentaje base del TAL para el arriendo en 2026, frente a 4,5 % en 2025.</span><a href="https://www.tal.gouv.qc.ca/en/renewal-of-the-lease-and-fixing-of-rent/applicable-percentages-to-the-criteria-for-the-fixing-of-rent" rel="noopener noreferrer">Fuente: TAL</a></li>
+        <li><strong>150 / 140</strong><span>Tope de puntos del nuevo factor de Express Entry, sin o con pareja acompañante.</span><a href="https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/10/changes-to-express-entry-for-high-wage-occupations.html" rel="noopener noreferrer">Fuente: IRCC</a></li>
+      </ul>
+      <div class="acciones"><a class="btn" href="index.html#datos">Ver todos los datos clave <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></div>
+    </div></div>
+  </section>
+
+  <!-- 5. APRENDE -->
+  <section class="sec oscuro" id="aprende" data-sec="aprende" data-lado="izq" data-label="Aprende">
+    <div class="marco"><div class="panel">
+      <p class="kick">04 · Aprende</p>
+      <h2>Entender, con calma.</h2>
+      <p class="lead">Palabras, ejemplos y juegos cortos para que los trámites dejen de sonar a otro idioma.</p>
+      <ul class="opciones">
+        <li><a class="op" href="index.html#glosario"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#search"/></svg></span><span class="t"><strong>Glosario</strong><small>Las palabras que verás por todas partes</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+        <li><a class="op" href="index.html#aprende"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#book-open"/></svg></span><span class="t"><strong>Un cambio real, en un minuto</strong><small>Ejemplo paso a paso</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+        <li><a class="op" href="index.html#juega"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#shield-check"/></svg></span><span class="t"><strong>Juega y aprende</strong><small>Pon a prueba lo que sabes</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <!-- PAUSA 2 · publicidad -->
+  <section class="sec pausa" id="pausa-2" data-sec="pausa2" data-lado="centro" data-label="Pausa">
+    <div class="marco"><aside class="panel panel-ad" aria-label="Publicidad">
+      <p class="kick">Otro respiro</p>
+      <div class="ad" data-ad-slot="PENDIENTE-2" data-ad-format="rectangle">
+        <span class="ad-tag">Publicidad</span>
+        <div class="ad-caja"><span>Espacio reservado · Google AdSense</span></div>
+      </div>
+      <p class="nota">Ya casi llegas al final del recorrido.</p>
+    </aside></div>
+  </section>
+
+  <!-- 6. CIERRE -->
+  <section class="sec" id="cierre" data-sec="cierre" data-lado="centro" data-label="Empieza aquí">
+    <div class="marco"><div class="panel panel-centro">
+      <p class="kick">Empieza por donde estés</p>
+      <h2>Tu brújula ya está lista.</h2>
+      <p class="lead">Elige un tema y avanza a tu ritmo. Todo con fuentes oficiales y fecha de revisión.</p>
+      <div class="acciones">
+        <a class="btn" href="index.html">Entrar al sitio completo <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
+        <a class="btn sec2" href="guias/entrada-expres-3-noviembre-2026.html">Última novedad</a>
+      </div>
+      <nav class="pie" aria-label="Información del sitio">
+        <a href="quienes-somos.html">Quiénes somos</a><a href="contacto.html">Contacto</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="mapa-del-sitio.html">Mapa del sitio</a>
+      </nav>
+      <p class="legal">Información general con fuentes oficiales. No es asesoría legal.</p>
+    </div></div>
+  </section>
+</main>
+
+<script src="js/recorrido-v1.js" defer></script>
+</body>
+</html>
