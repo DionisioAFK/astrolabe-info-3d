@@ -1,6 +1,6 @@
 # Cómo activar Google AdSense en el recorrido 3D
 
-En `inmersivo.html` hay **2 espacios reservados** (secciones "Un respiro"), con tamaño fijo para que
+En `inmersivo.html` hay **4 espacios reservados** (una sección "Un respiro" por tema: inmigración, Quebec, dinero y aprende), con tamaño fijo para que
 la página no "salte" al cargar el anuncio. Hoy muestran un recuadro punteado: **no se carga ningún
 anuncio todavía** (el sitio no envía datos a Google).
 
@@ -14,7 +14,7 @@ anuncio todavía** (el sitio no envía datos a Google).
 5. AdSense pide contenido propio suficiente; este recorrido es una puerta de entrada, el valor está en las guías.
 
 ## Pasos (cuando estés listo)
-1. En `inmersivo.html`, dentro de cada `<div class="ad" data-ad-slot="PENDIENTE-n">`, reemplaza el
+1. En `inmersivo.html`, dentro de cada `<div class="ad" data-ad-slot="PENDIENTE-1 … PENDIENTE-4">`, reemplaza el
    `<div class="ad-caja">…</div>` por el bloque que te entrega AdSense (`<ins class="adsbygoogle" …>`).
 2. Agrega, antes de `js/inmersivo.js`, el script de AdSense. Como la CSP no permite scripts en línea,
    la llamada `(adsbygoogle = window.adsbygoogle || []).push({})` va en un archivo propio (`js/ads.js`).

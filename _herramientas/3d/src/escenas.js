@@ -73,7 +73,6 @@ export function puerta() {
   g.add(caja(19.4, 2.5, 3.2, piedra, 0, 20.4, 0));
   g.add(caja(20.4, 0.55, 3.6, oscura, 0, 21.95, 0));
   const baliza = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), glow('#ff4a63', 2.2)); baliza.scale.set(0.8, 1.5, 0.8); baliza.position.y = 24; g.add(baliza);
-  const lrojo = new THREE.PointLight('#ff6a7c', 40, 34, 1.7); lrojo.position.y = 24; g.add(lrojo);
 
   // el portal: cortina de luz con vetas que suben
   const portal = new THREE.Mesh(new THREE.PlaneGeometry(11.6, 18.2), new THREE.ShaderMaterial({
@@ -115,7 +114,7 @@ export function puerta() {
   const pa = new THREE.Vector3(), pb = new THREE.Vector3();
 
   return {
-    group: g, luces: [[lrojo, 40], [lportal, 90]],
+    group: g, luces: [[lportal, 90]],
     update(t) {
       portal.material.uniforms.time.value = t;
       baliza.rotation.y = t * 0.8; baliza.position.y = 24 + Math.sin(t * 1.4) * 0.3;

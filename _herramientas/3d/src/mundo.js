@@ -6,14 +6,23 @@ import { rng, fbm, smooth, lerp, clamp } from './util.js';
 
 // Centro de cada escena en el mundo (x, z). El terreno se aplana alrededor de cada una.
 export const SCENES = {
-  portada:     { x: 0,   z: 0 },
+  portada:     { x: 0,   z: 0 },      // la casa de invierno
   inmigracion: { x: -42, z: -70 },
   quebec:      { x: 26,  z: -150 },
   dinero:      { x: -34, z: -235 },
   aprende:     { x: 30,  z: -315 },
-  cierre:      { x: 0,   z: -395 },
 };
 const LISTA = Object.values(SCENES);
+// camino por donde llega la gente a la casa (se ve desde la ventana de la cabaña)
+export const TRAYECTO = [[-80, 26], [-56, 16], [-34, 9], [-20, 5], [-13, 3.4], [-11.2, 6.8], [-6.5, 9.4], [0, 8.6]];
+function cercaDelTrayecto(x, z, r) {
+  for (let i = 0; i < TRAYECTO.length - 1; i++) {
+    const [ax, az] = TRAYECTO[i], [bx, bz] = TRAYECTO[i + 1], dx = bx - ax, dz = bz - az;
+    const t = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz));
+    if (Math.hypot(x - (ax + dx * t), z - (az + dz * t)) < r) return true;
+  }
+  return false;
+}
 export const LAGO = { x: SCENES.quebec.x + 2, z: SCENES.quebec.z + 17, r: 10.5 };
 
 // x del camino central a esa profundidad (interpolación suave entre escenas)
@@ -45,8 +54,8 @@ export function heightAt(x, z) {
 }
 
 export function crearTerreno({ movil }) {
-  const W = 300, D = 530, cz = -205;
-  const sx = movil ? 130 : 210, sz = movil ? 230 : 372;
+  const W = 300, D = 540, cz = -130;
+  const sx = movil ? 130 : 210, sz = movil ? 235 : 380;
   const geo = new THREE.PlaneGeometry(W, D, sx, sz);
   geo.rotateX(-Math.PI / 2);
   geo.translate(0, 0, cz);
@@ -131,10 +140,11 @@ export function crearPinos({ movil }) {
   const o = new THREE.Object3D();
   let k = 0, intentos = 0;
   while (k < total && intentos++ < total * 60) {
-    const x = (R() - 0.5) * 230, z = 60 - R() * 500;
+    const x = (R() - 0.5) * 230, z = 125 - R() * 510;
     const dp = Math.abs(x - pathX(z));
     if (dp > 75 && R() > 0.15) continue;
     if (dp < 17) continue;   // corredor libre para la cámara
+    if (cercaDelTrayecto(x, z, 11)) continue;
     if (LISTA.some((s) => Math.hypot(x - s.x, z - s.z) < 33)) continue;
     if (Math.hypot(x - LAGO.x, z - LAGO.z) < LAGO.r + 3) continue;
     const y = heightAt(x, z);
@@ -175,6 +185,7 @@ export function crearNieve({ movil }) {
         float d = -mv.z;
         gl_PointSize = clamp(px*(.16+position.y*.22)*340./max(d,1.), 1., 22.*px);
         vA = smoothstep(95.,18.,d) * smoothstep(.2,2.,d);
+        if (abs(w.x) < 8.6 && abs(w.z) < 6.7 && w.y < 5.2) vA = 0.;   // sin nieve dentro de la cabaña
         gl_Position = projectionMatrix*mv;
       }`,
     fragmentShader: `

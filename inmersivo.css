@@ -48,9 +48,15 @@ body{background:linear-gradient(#5f82ae,#b7c6d9 55%,#eef2f8)}
 .dots a:hover span,.dots a:focus-visible span{opacity:1;transform:none}
 
 /* Secciones: altas para dar recorrido a la cámara; el panel se queda fijo mientras tanto */
-.sec{position:relative;z-index:3;min-height:190vh}
-.sec.pausa{min-height:140vh}
-#cierre{min-height:130vh}
+.sec{position:relative;z-index:3;min-height:190vh;pointer-events:none}
+.js .sec{display:none}
+.js .sec.on{display:block}
+.sec.pausa{min-height:130vh}
+#puerta{min-height:170vh}
+#hogar,#cabana{min-height:170vh}
+[id$="-fin"]{min-height:140vh}
+.js.vuelo,.js.vuelo body{overflow:hidden}
+.sec:focus{outline:none}
 .marco{position:sticky;top:0;height:100vh;height:100dvh;display:flex;align-items:center;padding:0 clamp(20px,6vw,96px);pointer-events:none}
 .sec[data-lado="der"] .marco{justify-content:flex-end;padding-right:clamp(64px,8vw,130px)}
 .sec[data-lado="centro"] .marco{justify-content:center}
@@ -143,6 +149,38 @@ h2{font-size:clamp(34px,4.4vw,56px)}
 @media (max-height:560px) and (min-width:761px){.panel{padding:16px}.lead{margin-bottom:12px}.t small{display:none}}
 @media (prefers-reduced-motion:reduce){.btn,.op,.dots a::after{transition:none}.pista::before,#carga i{animation:none}}
 
-/* Cierre: el panel baja para dejar ver el astrolabio */
-#cierre .marco{align-items:flex-end;padding-bottom:clamp(24px,7vh,70px)}
 @media (max-width:760px){.datos{gap:7px;margin-bottom:12px}.datos span{font-size:12.5px}.acciones .btn{padding:11px 16px;font-size:13px}}
+
+/* Cabaña: paneles cálidos */
+.calido{background:rgba(42,26,18,.62);border-color:rgba(255,200,140,.28);color:#fbeedd;box-shadow:0 24px 60px -18px rgba(20,8,0,.6)}
+.calido .kick{color:#f5c690}
+.calido .lead{color:#f0dcc4}
+.calido .btn{background:#fbeedd;color:#2a1a12}
+.calido .btn:hover,.calido .btn:focus-visible{background:#ff5a6e;color:#fff}
+.calido .pista{color:#e9cfae}
+.calido .op{background:rgba(255,235,210,.1);border-color:rgba(255,200,140,.28)}
+.calido .op:hover,.calido .op:focus-visible{background:rgba(255,235,210,.2)}
+.calido .n{background:#fbeedd;color:#2a1a12}
+.calido .t small{color:#e3c9a6}
+.calido .nota,.calido .nota a{color:#f0dcc4}
+.nota.izq{text-align:left;margin-top:14px}
+
+/* Botón de la barra, rótulo de vuelo, avisos para lectores de pantalla */
+.volver{display:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,255,255,.65);border-radius:99px;padding:8px 15px;background:rgba(42,26,18,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.js[data-zona="tema"] .volver{display:inline-flex}
+.volver:hover,.volver:focus-visible{background:#fff;color:var(--ink);text-shadow:none}
+.rotulo{position:fixed;left:0;right:0;bottom:12vh;z-index:7;text-align:center;font-family:var(--serif);font-size:clamp(26px,4vw,44px);color:#fff;text-shadow:0 2px 24px rgba(5,15,35,.7);opacity:0;transition:opacity .7s ease;pointer-events:none}
+.rotulo.ver{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mini{margin-top:18px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.chip{text-decoration:none;font-size:13px;font-weight:500;padding:8px 14px;border-radius:99px;border:1px solid currentColor;transition:background .25s,color .25s}
+.chip:hover,.chip:focus-visible{background:var(--ink);color:#fff;border-color:var(--ink)}
+.oscuro .chip{color:#e7eef9}
+.oscuro .chip:hover,.oscuro .chip:focus-visible{background:#e7eef9;color:#0b1f3a}
+.oscuro .pie a,.oscuro .legal,.oscuro .nota{color:#c3d3e8}
+.oscuro .ad-tag,.oscuro .ad-caja{color:#a9bdd6}
+.oscuro .ad-caja{border-color:rgba(160,200,255,.35);background:rgba(255,255,255,.05)}
+.sin-3d .pausa,.sin-3d .volver{display:none}
+.sin-3d .sec{margin-bottom:24px}
+@media (max-width:760px){.js[data-zona="tema"] .volver{padding:7px 10px;font-size:10.5px}.estado{display:none}.rotulo{bottom:30vh}}

@@ -24,6 +24,8 @@
 <canvas id="lienzo" aria-hidden="true"></canvas>
 <div id="progreso" aria-hidden="true"></div>
 <div id="carga" aria-hidden="true"><span>ASTROLABE</span><i></i></div>
+<p id="rotulo" class="rotulo" aria-hidden="true"></p>
+<p id="anuncio" class="sr" role="status" aria-live="polite"></p>
 
 <header class="top">
   <a class="logo" href="index.html" aria-label="Astrolabe Info, ir al sitio clásico">
@@ -33,18 +35,12 @@
     </svg>
     <span>Astrolabe</span>
   </a>
-  <p class="estado" id="indicador" aria-live="off">01 / 06 · Portada</p>
+  <p class="estado" id="indicador" aria-live="off">01 / 02 · La casa</p>
+  <a class="volver" id="btn-cabana" href="#cabana" data-accion="cabana">Volver a la cabaña</a>
   <a class="clasico" href="index.html">Sitio clásico</a>
 </header>
 
-<nav class="dots" aria-label="Secciones del recorrido">
-  <a href="#portada" class="on"><span>Portada</span></a>
-  <a href="#inmigracion"><span>Inmigración</span></a>
-  <a href="#quebec"><span>Vivir en Quebec</span></a>
-  <a href="#dinero"><span>Dinero y vivienda</span></a>
-  <a href="#aprende"><span>Aprende</span></a>
-  <a href="#cierre"><span>Empieza aquí</span></a>
-</nav>
+<nav class="dots" id="puntos" aria-label="Secciones de esta parte"></nav>
 
 <div id="sin-webgl" class="aviso" hidden>
   <p>Tu navegador o dispositivo no puede mostrar gráficos 3D. El sitio normal funciona igual.</p>
@@ -52,52 +48,58 @@
 </div>
 
 <main id="contenido">
-
-  <!-- 1. PORTADA -->
-  <section class="sec" id="portada" data-sec="portada" data-lado="izq" data-label="Portada">
+  <section class="sec" id="casa" data-sec="casa" data-etapa="exterior" data-lado="izq" data-label="La casa">
     <div class="marco"><div class="panel">
       <p class="kick">Canadá y Quebec · en español claro</p>
-      <h1>Una brújula para empezar de cero.</h1>
-      <p class="lead">Cambios migratorios, vida cotidiana y dinero explicados con fuentes oficiales y fecha de revisión. Para quien llega y para quien ya vive aquí.</p>
+      <h1>Después del frío, una puerta abierta.</h1>
+      <p class="lead">Al final del camino hay una casa con la luz encendida. Detrás de su puerta, información clara, con fuentes oficiales y fecha de revisión, para quien llega y para quien ya vive aquí.</p>
       <div class="acciones">
-        <a class="btn" href="#inmigracion">Comenzar el recorrido <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
+        <a class="btn" href="#puerta">Acercarme a la casa <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
         <a class="btn sec2" href="index.html">Ir al sitio clásico</a>
       </div>
-      <p class="pista">Desliza para explorar</p>
+      <p class="pista">Desliza para acercarte</p>
     </div></div>
   </section>
-
-  <!-- 2. INMIGRACIÓN -->
-  <section class="sec" id="inmigracion" data-sec="inmigracion" data-lado="der" data-label="Inmigración">
+  <section class="sec" id="puerta" data-sec="puerta" data-etapa="exterior" data-lado="izq" data-label="La puerta">
+    <div class="marco"><div class="panel">
+      <p class="kick">Bienvenida</p>
+      <h2>Toca la puerta para entrar.</h2>
+      <p class="lead">Toca la puerta de la casa, o usa el botón. Adentro te esperan cuatro temas para empezar a tu ritmo.</p>
+      <div class="acciones">
+        <a class="btn" href="#cabana" data-accion="entrar">Tocar la puerta <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
+        <a class="btn sec2" href="index.html">Sitio clásico</a>
+      </div>
+    </div></div>
+  </section>
+  <section class="sec" id="cabana" data-sec="llegada" data-etapa="cabana" data-lado="der" data-label="La llegada">
+    <div class="marco"><div class="panel calido">
+      <p class="kick">Adentro, al calor</p>
+      <h2>Ellos también llegaron con frío.</h2>
+      <p class="lead">Mira por la ventana: así empieza casi todo. Personas y familias que dejaron su país por una vida nueva y encontraron una luz encendida. Esta casa es esa bienvenida: información con fuente y fecha, para que nadie empiece solo.</p>
+      <div class="acciones"><a class="btn" href="#hogar">Pasar junto al fuego <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></div>
+      <p class="pista">Desliza para seguir</p>
+    </div></div>
+  </section>
+  <section class="sec" id="hogar" data-sec="hogar" data-etapa="cabana" data-lado="der" data-label="El hogar">
+    <div class="marco"><div class="panel calido">
+      <p class="kick">El hogar</p>
+      <h2>¿Por dónde quieres empezar?</h2>
+      <p class="lead">Elige un tema: la cámara te lleva hasta allí. Cuando quieras, vuelves a la cabaña.</p>
+      <ul class="opciones"><li><a class="op" href="#inmigracion" data-tema="inmigracion"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#globe"/></svg></span><span class="t"><strong>Inmigración</strong><small>Cambios, trámites y ayuda gratuita</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li><li><a class="op" href="#quebec" data-tema="quebec"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#map-pin"/></svg></span><span class="t"><strong>Vivir en Quebec</strong><small>Salud, vivienda y primer mes</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li><li><a class="op" href="#dinero" data-tema="dinero"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#banknote"/></svg></span><span class="t"><strong>Dinero y vivienda</strong><small>Cifras oficiales con su fuente</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li><li><a class="op" href="#aprende" data-tema="aprende"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#book-open"/></svg></span><span class="t"><strong>Aprende</strong><small>Glosario, ejemplos y juegos</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li></ul>
+      <p class="nota izq">¿Prefieres leer sin animaciones? <a href="index.html">Ir al sitio clásico</a>.</p>
+    </div></div>
+  </section>
+  <section class="sec" id="inmigracion" data-sec="inmigracion" data-etapa="inmigracion" data-lado="der" data-label="Inmigración">
     <div class="marco"><div class="panel">
       <p class="kick">01 · Inmigración</p>
       <h2>Cuatro pasos hacia la puerta.</h2>
       <p class="lead">Qué cambió, qué preparar y dónde pedir ayuda sin pagar. Cada paso lleva a una guía con fuentes.</p>
       <ul class="opciones">
-        <li><a class="op" href="guias/entrada-expres-3-noviembre-2026.html"><span class="n">1</span><span class="t"><strong>Entiende los cambios</strong><small>Express Entry desde el 3 de noviembre de 2026</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
-        <li><a class="op" href="guias/primer-mes-quebec.html"><span class="n">2</span><span class="t"><strong>Prepara tu llegada</strong><small>Qué hacer en tu primer mes en Quebec</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
-        <li><a class="op" href="ayuda-gratuita.html"><span class="n">3</span><span class="t"><strong>Busca ayuda gratuita</strong><small>Organismos y servicios sin costo</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
-        <li><a class="op" href="index.html#inmigracion"><span class="n">4</span><span class="t"><strong>Ver todas las guías</strong><small>El tema completo en el sitio</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+        <li><a class="op" href="guias/entrada-expres-3-noviembre-2026.html"><span class="n">1</span><span class="t"><strong>Entiende los cambios</strong><small>Express Entry desde el 3 de noviembre de 2026</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li><li><a class="op" href="guias/primer-mes-quebec.html"><span class="n">2</span><span class="t"><strong>Prepara tu llegada</strong><small>Qué hacer en tu primer mes en Quebec</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li><li><a class="op" href="ayuda-gratuita.html"><span class="n">3</span><span class="t"><strong>Busca ayuda gratuita</strong><small>Organismos y servicios sin costo</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li><li><a class="op" href="index.html#inmigracion"><span class="n">4</span><span class="t"><strong>Ver todas las guías</strong><small>El tema completo en el sitio</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
       </ul>
     </div></div>
   </section>
-
-  <!-- 3. VIVIR EN QUEBEC -->
-  <section class="sec" id="quebec" data-sec="quebec" data-lado="izq" data-label="Vivir en Quebec">
-    <div class="marco"><div class="panel">
-      <p class="kick">02 · Vivir en Quebec</p>
-      <h2>El primer mes, sin sorpresas.</h2>
-      <p class="lead">Seguro de salud, arriendo, banco, transporte. Lo que casi nadie explica con calma.</p>
-      <ul class="opciones">
-        <li><a class="op" href="guias/primer-mes-quebec.html"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#map-pin"/></svg></span><span class="t"><strong>Guía del primer mes</strong><small>Salud, vivienda y trámites en orden</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
-        <li><a class="op" href="ayuda-gratuita.html"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#life-buoy"/></svg></span><span class="t"><strong>Ayuda gratuita</strong><small>A quién acudir según tu situación</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
-        <li><a class="op" href="index.html#quebec"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#book-open"/></svg></span><span class="t"><strong>Más sobre Quebec</strong><small>Temas de vida cotidiana</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
-      </ul>
-    </div></div>
-  </section>
-
-  <!-- PAUSA 1 · publicidad -->
-  <section class="sec pausa" id="pausa-1" data-sec="pausa1" data-lado="centro" data-label="Pausa">
+  <section class="sec pausa" id="inmigracion-pausa" data-sec="inmigracion-pausa" data-etapa="inmigracion" data-lado="centro" data-label="Pausa">
     <div class="marco"><aside class="panel panel-ad" aria-label="Publicidad">
       <p class="kick">Un respiro</p>
       <div class="ad" data-ad-slot="PENDIENTE-1" data-ad-format="rectangle">
@@ -107,9 +109,61 @@
       <p class="nota">Los anuncios ayudan a mantener Astrolabe Info gratis. Sigue bajando para continuar.</p>
     </aside></div>
   </section>
-
-  <!-- 4. DINERO Y VIVIENDA -->
-  <section class="sec oscuro" id="dinero" data-sec="dinero" data-lado="der" data-label="Dinero y vivienda">
+  <section class="sec" id="inmigracion-fin" data-sec="inmigracion-fin" data-etapa="inmigracion" data-lado="centro" data-label="¿Y ahora?">
+    <div class="marco"><div class="panel panel-centro">
+      <p class="kick">¿Y ahora?</p>
+      <h2>Un paso a la vez.</h2>
+      <p class="lead">Ya sabes por dónde empezar con tus papeles. Puedes volver a la cabaña y elegir otro tema, o seguir en el sitio completo.</p>
+      <div class="acciones">
+        <a class="btn" href="#cabana" data-accion="cabana">Volver a la cabaña <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
+        <a class="btn sec2" href="index.html#inmigracion">Ver el tema completo</a>
+      </div>
+      <p class="mini">Otros temas</p>
+      <div class="chips"><a class="chip" href="#quebec" data-tema="quebec">Vivir en Quebec</a><a class="chip" href="#dinero" data-tema="dinero">Dinero y vivienda</a><a class="chip" href="#aprende" data-tema="aprende">Aprende</a></div>
+      <nav class="pie" aria-label="Información del sitio">
+        <a href="quienes-somos.html">Quiénes somos</a><a href="contacto.html">Contacto</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="mapa-del-sitio.html">Mapa del sitio</a>
+      </nav>
+      <p class="legal">Información general con fuentes oficiales. No es asesoría legal.</p>
+    </div></div>
+  </section>
+  <section class="sec" id="quebec" data-sec="quebec" data-etapa="quebec" data-lado="izq" data-label="Vivir en Quebec">
+    <div class="marco"><div class="panel">
+      <p class="kick">02 · Vivir en Quebec</p>
+      <h2>El primer mes, sin sorpresas.</h2>
+      <p class="lead">Seguro de salud, arriendo, banco, transporte. Lo que casi nadie explica con calma.</p>
+      <ul class="opciones">
+        <li><a class="op" href="guias/primer-mes-quebec.html"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#map-pin"/></svg></span><span class="t"><strong>Guía del primer mes</strong><small>Salud, vivienda y trámites en orden</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li><li><a class="op" href="ayuda-gratuita.html"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#life-buoy"/></svg></span><span class="t"><strong>Ayuda gratuita</strong><small>A quién acudir según tu situación</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li><li><a class="op" href="index.html#quebec"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#book-open"/></svg></span><span class="t"><strong>Más sobre Quebec</strong><small>Temas de vida cotidiana</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+      </ul>
+    </div></div>
+  </section>
+  <section class="sec pausa" id="quebec-pausa" data-sec="quebec-pausa" data-etapa="quebec" data-lado="centro" data-label="Pausa">
+    <div class="marco"><aside class="panel panel-ad" aria-label="Publicidad">
+      <p class="kick">Un respiro</p>
+      <div class="ad" data-ad-slot="PENDIENTE-2" data-ad-format="rectangle">
+        <span class="ad-tag">Publicidad</span>
+        <div class="ad-caja"><span>Espacio reservado · Google AdSense</span></div>
+      </div>
+      <p class="nota">Los anuncios ayudan a mantener Astrolabe Info gratis. Sigue bajando para continuar.</p>
+    </aside></div>
+  </section>
+  <section class="sec" id="quebec-fin" data-sec="quebec-fin" data-etapa="quebec" data-lado="centro" data-label="¿Y ahora?">
+    <div class="marco"><div class="panel panel-centro">
+      <p class="kick">¿Y ahora?</p>
+      <h2>Ahora el barrio es tuyo.</h2>
+      <p class="lead">Con el primer mes en orden, lo demás se acomoda. Vuelve a la cabaña para elegir otro tema o sigue en el sitio completo.</p>
+      <div class="acciones">
+        <a class="btn" href="#cabana" data-accion="cabana">Volver a la cabaña <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
+        <a class="btn sec2" href="index.html#quebec">Ver el tema completo</a>
+      </div>
+      <p class="mini">Otros temas</p>
+      <div class="chips"><a class="chip" href="#inmigracion" data-tema="inmigracion">Inmigración</a><a class="chip" href="#dinero" data-tema="dinero">Dinero y vivienda</a><a class="chip" href="#aprende" data-tema="aprende">Aprende</a></div>
+      <nav class="pie" aria-label="Información del sitio">
+        <a href="quienes-somos.html">Quiénes somos</a><a href="contacto.html">Contacto</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="mapa-del-sitio.html">Mapa del sitio</a>
+      </nav>
+      <p class="legal">Información general con fuentes oficiales. No es asesoría legal.</p>
+    </div></div>
+  </section>
+  <section class="sec oscuro" id="dinero" data-sec="dinero" data-etapa="dinero" data-lado="der" data-label="Dinero y vivienda">
     <div class="marco"><div class="panel">
       <p class="kick">03 · Dinero y vivienda</p>
       <h2>Los números que importan.</h2>
@@ -122,43 +176,64 @@
       <div class="acciones"><a class="btn" href="index.html#datos">Ver todos los datos clave <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></div>
     </div></div>
   </section>
-
-  <!-- 5. APRENDE -->
-  <section class="sec oscuro" id="aprende" data-sec="aprende" data-lado="izq" data-label="Aprende">
+  <section class="sec pausa oscuro" id="dinero-pausa" data-sec="dinero-pausa" data-etapa="dinero" data-lado="centro" data-label="Pausa">
+    <div class="marco"><aside class="panel panel-ad" aria-label="Publicidad">
+      <p class="kick">Un respiro</p>
+      <div class="ad" data-ad-slot="PENDIENTE-3" data-ad-format="rectangle">
+        <span class="ad-tag">Publicidad</span>
+        <div class="ad-caja"><span>Espacio reservado · Google AdSense</span></div>
+      </div>
+      <p class="nota">Los anuncios ayudan a mantener Astrolabe Info gratis. Sigue bajando para continuar.</p>
+    </aside></div>
+  </section>
+  <section class="sec oscuro" id="dinero-fin" data-sec="dinero-fin" data-etapa="dinero" data-lado="centro" data-label="¿Y ahora?">
+    <div class="marco"><div class="panel panel-centro">
+      <p class="kick">¿Y ahora?</p>
+      <h2>Con cifras, se decide mejor.</h2>
+      <p class="lead">Estos datos cambian: revisa siempre la fuente. Vuelve a la cabaña para otro tema o abre todos los datos en el sitio.</p>
+      <div class="acciones">
+        <a class="btn" href="#cabana" data-accion="cabana">Volver a la cabaña <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
+        <a class="btn sec2" href="index.html#datos">Ver el tema completo</a>
+      </div>
+      <p class="mini">Otros temas</p>
+      <div class="chips"><a class="chip" href="#inmigracion" data-tema="inmigracion">Inmigración</a><a class="chip" href="#quebec" data-tema="quebec">Vivir en Quebec</a><a class="chip" href="#aprende" data-tema="aprende">Aprende</a></div>
+      <nav class="pie" aria-label="Información del sitio">
+        <a href="quienes-somos.html">Quiénes somos</a><a href="contacto.html">Contacto</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="mapa-del-sitio.html">Mapa del sitio</a>
+      </nav>
+      <p class="legal">Información general con fuentes oficiales. No es asesoría legal.</p>
+    </div></div>
+  </section>
+  <section class="sec oscuro" id="aprende" data-sec="aprende" data-etapa="aprende" data-lado="izq" data-label="Aprende">
     <div class="marco"><div class="panel">
       <p class="kick">04 · Aprende</p>
       <h2>Entender, con calma.</h2>
       <p class="lead">Palabras, ejemplos y juegos cortos para que los trámites dejen de sonar a otro idioma.</p>
       <ul class="opciones">
-        <li><a class="op" href="index.html#glosario"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#search"/></svg></span><span class="t"><strong>Glosario</strong><small>Las palabras que verás por todas partes</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
-        <li><a class="op" href="index.html#aprende"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#book-open"/></svg></span><span class="t"><strong>Un cambio real, en un minuto</strong><small>Ejemplo paso a paso</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
-        <li><a class="op" href="index.html#juega"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#shield-check"/></svg></span><span class="t"><strong>Juega y aprende</strong><small>Pon a prueba lo que sabes</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
+        <li><a class="op" href="index.html#glosario"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#search"/></svg></span><span class="t"><strong>Glosario</strong><small>Las palabras que verás por todas partes</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li><li><a class="op" href="index.html#aprende"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#book-open"/></svg></span><span class="t"><strong>Un cambio real, en un minuto</strong><small>Ejemplo paso a paso</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li><li><a class="op" href="index.html#juega"><span class="n"><svg class="i" aria-hidden="true"><use href="icons.svg#shield-check"/></svg></span><span class="t"><strong>Juega y aprende</strong><small>Pon a prueba lo que sabes</small></span><svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a></li>
       </ul>
     </div></div>
   </section>
-
-  <!-- PAUSA 2 · publicidad -->
-  <section class="sec pausa" id="pausa-2" data-sec="pausa2" data-lado="centro" data-label="Pausa">
+  <section class="sec pausa oscuro" id="aprende-pausa" data-sec="aprende-pausa" data-etapa="aprende" data-lado="centro" data-label="Pausa">
     <div class="marco"><aside class="panel panel-ad" aria-label="Publicidad">
-      <p class="kick">Otro respiro</p>
-      <div class="ad" data-ad-slot="PENDIENTE-2" data-ad-format="rectangle">
+      <p class="kick">Un respiro</p>
+      <div class="ad" data-ad-slot="PENDIENTE-4" data-ad-format="rectangle">
         <span class="ad-tag">Publicidad</span>
         <div class="ad-caja"><span>Espacio reservado · Google AdSense</span></div>
       </div>
-      <p class="nota">Ya casi llegas al final del recorrido.</p>
+      <p class="nota">Los anuncios ayudan a mantener Astrolabe Info gratis. Sigue bajando para continuar.</p>
     </aside></div>
   </section>
-
-  <!-- 6. CIERRE -->
-  <section class="sec" id="cierre" data-sec="cierre" data-lado="centro" data-label="Empieza aquí">
+  <section class="sec oscuro" id="aprende-fin" data-sec="aprende-fin" data-etapa="aprende" data-lado="centro" data-label="¿Y ahora?">
     <div class="marco"><div class="panel panel-centro">
-      <p class="kick">Empieza por donde estés</p>
-      <h2>Tu brújula ya está lista.</h2>
-      <p class="lead">Elige un tema y avanza a tu ritmo. Todo con fuentes oficiales y fecha de revisión.</p>
+      <p class="kick">¿Y ahora?</p>
+      <h2>Seguir aprendiendo es avanzar.</h2>
+      <p class="lead">Cuando quieras, vuelve a la cabaña y elige otro tema, o practica con los juegos del sitio completo.</p>
       <div class="acciones">
-        <a class="btn" href="index.html">Entrar al sitio completo <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
-        <a class="btn sec2" href="guias/entrada-expres-3-noviembre-2026.html">Última novedad</a>
+        <a class="btn" href="#cabana" data-accion="cabana">Volver a la cabaña <svg class="i" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></a>
+        <a class="btn sec2" href="index.html#juega">Ver el tema completo</a>
       </div>
+      <p class="mini">Otros temas</p>
+      <div class="chips"><a class="chip" href="#inmigracion" data-tema="inmigracion">Inmigración</a><a class="chip" href="#quebec" data-tema="quebec">Vivir en Quebec</a><a class="chip" href="#dinero" data-tema="dinero">Dinero y vivienda</a></div>
       <nav class="pie" aria-label="Información del sitio">
         <a href="quienes-somos.html">Quiénes somos</a><a href="contacto.html">Contacto</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="mapa-del-sitio.html">Mapa del sitio</a>
       </nav>
