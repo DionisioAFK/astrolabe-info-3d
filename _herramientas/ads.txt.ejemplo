@@ -1,0 +1,3 @@
+# Ejemplo. Cuando AdSense te dé tu número, el archivo debe llamarse ads.txt
+# y vivir en la RAÍZ del dominio (https://tudominio.com/ads.txt).
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

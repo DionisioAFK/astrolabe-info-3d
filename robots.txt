@@ -1,0 +1,3 @@
+# Copia de pruebas: no indexar (el sitio real es astrolabe-info)
+User-agent: *
+Disallow: /

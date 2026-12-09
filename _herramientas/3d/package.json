@@ -1,0 +1,10 @@
+{
+  "name": "astrolabe-3d",
+  "private": true,
+  "description": "Fuente del recorrido 3D. Solo se usa para recompilar js/inmersivo.js",
+  "scripts": {
+    "build": "esbuild inmersivo.fuente.js --bundle --minify --format=iife --target=es2019 --legal-comments=none --outfile=../../js/inmersivo.js"
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

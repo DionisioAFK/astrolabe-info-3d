@@ -1,0 +1,20 @@
+name: Revisión del sitio
+# Revisa automáticamente cada cambio y cada semana. Solo lee: no publica ni modifica nada.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 14 * * 1"
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verificar páginas, enlaces internos, metadatos y sitemap
+        run: python3 _herramientas/verificar.py
