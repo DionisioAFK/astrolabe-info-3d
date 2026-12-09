@@ -10,8 +10,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { clamp, lerp, smooth, ease } from './util.js';
-import { SCENES, crearTerreno, crearCielo, crearPinos, crearNieve } from './mundo.js';
-import { puerta, pueblo, datos, cristales } from './escenas.js';
+import { crearTerreno, crearCielo, crearPinos, crearNieve } from './mundo.js';
 import { casa as crearCasa } from './casa.js';
 
 const root = document.documentElement;
@@ -64,18 +63,10 @@ function iniciar() {
 
   const casa = crearCasa({ movil });
   const TEMAS = ['inmigracion', 'quebec', 'dinero', 'aprende'];
-  const defs = { inmigracion: puerta(), quebec: pueblo(), dinero: datos(), aprende: cristales() };
   casa.group.position.set(0, 0, 0); scene.add(casa.group);
-  const lista = [];
-  for (const id in defs) {
-    const d = defs[id], s = SCENES[id];
-    d.group.position.set(s.x, 0, s.z); scene.add(d.group);
-    d.centro = new THREE.Vector3(s.x, 6, s.z);
-    lista.push(d);
-  }
   // las luces viven en la raíz de la escena: así nunca se enciende/apaga una luz (evita tirones al recompilar)
   scene.updateMatrixWorld(true);
-  [casa, ...lista].forEach((d) => d.luces.forEach(([l]) => { const w = l.getWorldPosition(new THREE.Vector3()); scene.add(l); l.position.copy(w); }));
+  [casa].forEach((d) => d.luces.forEach(([l]) => { const w = l.getWorldPosition(new THREE.Vector3()); scene.add(l); l.position.copy(w); }));
 
   // ---------- Ambientes (se mezclan entre secciones) ----------
   const M = (o) => ({
@@ -84,35 +75,33 @@ function iniciar() {
     aurora: o.aurora || 0, night: o.night || 0, dof: o.dof, env: o.env,
   });
   const AMB = {
-    casa: M({ top: '#22396a', bot: '#8c9bc2', sun: '#ffb98a', sunI: 1.7, sunDir: [-0.6, 0.3, 0.75], hemiI: 0.75, exp: 1.0, fogD: 0.0095, bloom: 0.45, night: 0.3, dof: 0.0002, env: 0.45 }),
-    puerta: M({ top: '#1b2f58', bot: '#7f8db8', sun: '#ffae80', sunI: 1.3, sunDir: [-0.5, 0.25, 0.8], hemiI: 0.7, exp: 1.0, fogD: 0.0095, bloom: 0.4, night: 0.4, dof: 0.0002, env: 0.4 }),
-    cabana: M({ top: '#24396a', bot: '#a9a0b8', sun: '#ffb27a', sunI: 0.9, sunDir: [-0.9, 0.22, 0.45], hemiI: 0.45, exp: 1.08, fogD: 0.0035, bloom: 0.55, night: 0.3, dof: 0.0004, env: 0.28 }),
-    inmigracion: M({ top: '#6d86b4', bot: '#ebcdb2', sun: '#ffc693', sunI: 2.09, sunDir: [0.6, 0.35, 0.7], hemiI: 0.85, exp: 1.02, fogD: 0.011, bloom: 0.55, dof: 0.0005, env: 0.5 }),
-    quebec: M({ top: '#4d6a98', bot: '#ecbc9e', sun: '#ffb47d', sunI: 2.02, sunDir: [-0.7, 0.3, 0.55], hemiI: 0.8, exp: 1.03, fogD: 0.0105, bloom: 0.5, dof: 0.0005, env: 0.5 }),
-    dinero: M({ top: '#0f1a34', bot: '#3b5479', sun: '#bcd4ff', sunI: 1.08, sunDir: [-0.4, 0.7, 0.6], hemiI: 0.6, exp: 1.08, fogD: 0.012, bloom: 0.7, night: 0.7, dof: 0.0005, env: 0.5 }),
-    aprende: M({ top: '#050c1e', bot: '#1f3d60', sun: '#a9c6ff', sunI: 0.79, sunDir: [0.3, 0.6, 0.7], hemiI: 0.55, exp: 1.12, fogD: 0.0115, bloom: 0.8, night: 1, aurora: 1, dof: 0.0005, env: 0.5 }),
+    casa: M({ top: '#2a2a70', bot: '#b88cb8', sun: '#ffb59a', sunI: 1.25, sunDir: [-0.6, 0.3, 0.75], hemiI: 0.8, exp: 1.02, fogD: 0.0085, bloom: 0.42, night: 0.3, dof: 0.0002, env: 0.5 }),
+    puerta: M({ top: '#26266a', bot: '#a984b4', sun: '#ffae90', sunI: 1.0, sunDir: [-0.5, 0.25, 0.8], hemiI: 0.75, exp: 1.02, fogD: 0.0085, bloom: 0.4, night: 0.4, dof: 0.0002, env: 0.45 }),
+    cabana: M({ top: '#2c2a6e', bot: '#b48ab6', sun: '#ffb89a', sunI: 0.9, sunDir: [-0.9, 0.22, 0.45], hemiI: 0.62, exp: 1.12, fogD: 0.003, bloom: 0.5, night: 0.3, dof: 0.0006, env: 0.4 }),
+    inmigracion: M({ top: '#2f2c74', bot: '#bb8ab0', sun: '#ffb89a', sunI: 0.9, sunDir: [-0.9, 0.22, 0.45], hemiI: 0.62, exp: 1.12, fogD: 0.003, bloom: 0.5, night: 0.3, dof: 0.0007, env: 0.4 }),
+    quebec: M({ top: '#34307c', bot: '#c493b0', sun: '#ffc0a0', sunI: 1.0, sunDir: [-0.9, 0.3, 0.2], hemiI: 0.62, exp: 1.12, fogD: 0.003, bloom: 0.5, night: 0.3, dof: 0.0007, env: 0.4 }),
+    dinero: M({ top: '#2a2a6a', bot: '#a98ab8', sun: '#ffb89a', sunI: 0.85, sunDir: [-0.9, 0.22, 0.2], hemiI: 0.6, exp: 1.12, fogD: 0.003, bloom: 0.52, night: 0.4, dof: 0.0007, env: 0.4 }),
+    aprende: M({ top: '#22245f', bot: '#9a84b4', sun: '#ffb89a', sunI: 0.8, sunDir: [-0.7, 0.3, 0.6], hemiI: 0.6, exp: 1.14, fogD: 0.003, bloom: 0.55, night: 0.5, dof: 0.0007, env: 0.4 }),
   };
   const AMB_DE = (id) => AMB[id] || AMB[id.split('-')[0]] || AMB.casa;
 
   // ---------- Planos de cámara: a (inicio de sección) y b (fin) ----------
   const P = (px, py, pz, tx, ty, tz, fov) => ({ pos: new THREE.Vector3(px, py, pz), tgt: new THREE.Vector3(tx, ty, tz), fov });
-  const S = SCENES;
   const PLANOS = {
     casa: [P(-12, 5.8, 47, 0, 8, 0, 30), P(-6, 5.2, 36, 0, 6.2, 2, 34)],
     puerta: [P(-7, 4.6, 31, 0, 3, 4, 36), P(0.8, 2.7, 14.4, 0, 2.3, 6, 38)],
     llegada: [P(-1.5, 2.2, 0.8, -14, 1.8, 4.2, 52), P(-4.2, 2.2, 1.6, -16, 1.8, 6, 46)],
     hogar: [P(4.6, 2.5, 3.6, -0.6, 2.2, -5, 54), P(2.2, 2.7, 2.4, 0, 2.4, -5, 50)],
-    inmigracion: [P(S.inmigracion.x - 10, 5.5, S.inmigracion.z + 58, S.inmigracion.x, 9, S.inmigracion.z, 38), P(S.inmigracion.x - 6, 10, S.inmigracion.z + 32, S.inmigracion.x, 10.5, S.inmigracion.z, 46)],
-    quebec: [P(S.quebec.x + 32, 14, S.quebec.z + 36, S.quebec.x, 4, S.quebec.z - 2, 38), P(S.quebec.x + 8, 7.5, S.quebec.z + 31, S.quebec.x + 1, 6, S.quebec.z - 4, 36)],
-    dinero: [P(S.dinero.x + 20, 9.5, S.dinero.z + 40, S.dinero.x, 8, S.dinero.z, 36), P(S.dinero.x - 4, 12, S.dinero.z + 31, S.dinero.x + 1, 8.5, S.dinero.z, 42)],
-    aprende: [P(S.aprende.x - 26, 5.5, S.aprende.z + 34, S.aprende.x, 10, S.aprende.z, 34), P(S.aprende.x - 12, 12, S.aprende.z + 27, S.aprende.x, 10.5, S.aprende.z, 41)],
+    // cada tema es un rincón de la cabaña
+    inmigracion: [P(-1.2, 2.3, 0.6, -7.2, 2.4, -3.2, 54), P(-2.6, 2.1, -0.6, -7.5, 2.3, -3.8, 46)],
+    quebec: [P(1.8, 2.1, 3.4, 7.6, 1.9, -0.8, 54), P(3.2, 2.0, 1.2, 7.8, 1.9, -2.2, 46)],
+    dinero: [P(2.4, 2.4, -0.6, 7.2, 2.0, 3.0, 54), P(3.6, 2.2, 0.8, 7.6, 1.9, 3.6, 46)],
+    aprende: [P(0.6, 2.4, 0.6, 5.4, 2.2, -5.0, 54), P(2.2, 2.3, -0.8, 5.3, 2.4, -5.3, 46)],
   };
-  // pausa y cierre de cada tema: la cámara rodea y luego se aleja, a partir del plano principal
   TEMAS.forEach((id) => {
-    const c = defs[id].centro, b = PLANOS[id][1];
-    const rel = b.pos.clone().sub(c), girado = new THREE.Vector3(rel.x * Math.cos(0.55) + rel.z * Math.sin(0.55), rel.y + 2.5, -rel.x * Math.sin(0.55) + rel.z * Math.cos(0.55));
-    const pb = { pos: c.clone().add(girado), tgt: b.tgt.clone(), fov: b.fov + 3 };
-    const lejos = { pos: new THREE.Vector3(c.x + girado.x * 1.45, girado.y + 6, c.z + girado.z * 1.45), tgt: b.tgt.clone().add(new THREE.Vector3(0, 1, 0)), fov: b.fov - 2 };
+    const b = PLANOS[id][1], lado = new THREE.Vector3().subVectors(b.tgt, b.pos).cross(new THREE.Vector3(0, 1, 0)).normalize();
+    const pb = { pos: b.pos.clone().addScaledVector(lado, 0.7).add(new THREE.Vector3(0, 0.15, 0)), tgt: b.tgt.clone(), fov: b.fov + 2 };
+    const lejos = { pos: new THREE.Vector3(0.4, 2.7, 1.8), tgt: b.tgt.clone().lerp(new THREE.Vector3(0, 2.2, -2), 0.55), fov: 58 };
     PLANOS[id + '-pausa'] = [{ pos: b.pos.clone(), tgt: b.tgt.clone(), fov: b.fov }, pb];
     PLANOS[id + '-fin'] = [pb, lejos];
   });
@@ -234,21 +223,13 @@ function iniciar() {
     // puntos intermedios: salir por la puerta, subir, bajar, o entrar
     const via = [];
     let ventana = [1, 1];
-    if (origen === 'exterior' && dest === 'cabana') { via.push(FUERA, DENTRO); ventana = [0.04, 0.55]; }
-    else if (origen === 'cabana' && dest === 'exterior') { via.push(DENTRO, FUERA); ventana = [0.04, 0.4]; }
-    else if (origen === 'cabana') {
-      via.push(DENTRO, FUERA);
-      const m = { pos: V(FUERA.pos.x, 0, FUERA.pos.z).lerp(hasta.pos, 0.35), tgt: FUERA.tgt.clone().lerp(hasta.tgt, 0.35) };
-      m.pos.y = 30; via.push(m); ventana = [0.03, 0.4];
-    } else if (dest === 'cabana') {
-      const m = { pos: V(desde.pos.x, 0, desde.pos.z).lerp(FUERA.pos, 0.65), tgt: desde.tgt.clone().lerp(FUERA.tgt, 0.65) };
-      m.pos.y = 30; via.push(m, FUERA, DENTRO); ventana = [0.55, 0.97];
-    } else if (dest === 'exterior') {
-      const m = { pos: V(desde.pos.x, 0, desde.pos.z).lerp(hasta.pos, 0.6), tgt: desde.tgt.clone().lerp(hasta.tgt, 0.6) }; m.pos.y = 34; via.push(m);
-    } else {
-      const m = { pos: desde.pos.clone().lerp(hasta.pos, 0.5), tgt: desde.tgt.clone().lerp(hasta.tgt, 0.5) }; m.pos.y = 34; via.push(m);
-    }
-    const dur = (dest === 'cabana' || origen === 'cabana' ? 5.2 : 4.4) * velocidad;
+    const dentro = (e) => e !== 'exterior';
+    if (dentro(origen) && dentro(dest)) {
+      const m = { pos: desde.pos.clone().lerp(hasta.pos, 0.5), tgt: desde.tgt.clone().lerp(hasta.tgt, 0.5) };
+      m.pos.set(m.pos.x * 0.5, 2.9, m.pos.z * 0.5 + 0.8); via.push(m);
+    } else if (origen === 'exterior') { via.push(FUERA, DENTRO); ventana = [0.04, 0.55]; }
+    else if (dest === 'exterior') { via.push(DENTRO, FUERA); ventana = [0.04, 0.4]; }
+    const dur = (dentro(origen) && dentro(dest) ? 3.2 : 5.2) * velocidad;
     const pts = (k) => [desde[k], ...via.map((p) => p[k]), hasta[k]];
     vuelo = { t0: -1, dur, desde, hasta, cPos: new THREE.CatmullRomCurve3(pts('pos'), false, 'centripetal'), cTgt: new THREE.CatmullRomCurve3(pts('tgt'), false, 'centripetal'), ventana, dest, u: 0 };
     root.classList.add('vuelo');
@@ -362,14 +343,6 @@ function iniciar() {
     casa.update(calm ? 0 : t, estadoCasa);
     const vh = (H * pr) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2));
     casa.puntos.forEach((p) => { p.material.uniforms.time.value = calm ? 0 : t; p.material.uniforms.vh.value = vh; });
-
-    // escenas de los temas: animación + luces según cercanía
-    lista.forEach((d) => {
-      d.update(calm ? 0 : t);
-      const w = smooth(150, 45, camera.position.distanceTo(d.centro));
-      d.luces.forEach(([l, base]) => { l.intensity = base * w; });
-      d.group.visible = w > 0.001;
-    });
 
     // interfaz: paneles, barra, indicador
     const yv = window.scrollY + H * 0.5, vis = secs.filter((s) => !s.pausa);

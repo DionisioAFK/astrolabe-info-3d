@@ -15,7 +15,7 @@ export const SCENES = {
 const LISTA = Object.values(SCENES);
 // camino por donde llega la gente a la casa (se ve desde la ventana de la cabaña)
 export const TRAYECTO = [[-80, 26], [-56, 16], [-34, 9], [-20, 5], [-13, 3.4], [-11.2, 6.8], [-6.5, 9.4], [0, 8.6]];
-function cercaDelTrayecto(x, z, r) {
+export function cercaDelTrayecto(x, z, r) {
   for (let i = 0; i < TRAYECTO.length - 1; i++) {
     const [ax, az] = TRAYECTO[i], [bx, bz] = TRAYECTO[i + 1], dx = bx - ax, dz = bz - az;
     const t = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz));
