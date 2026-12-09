@@ -29,7 +29,7 @@ viaja a medida que haces scroll. Elementos que le dan el aspecto profesional:
 ## 3. Ruta de aprendizaje (orden recomendado)
 1. Un cubo que gira con el scroll.
 2. Escena con luz, suelo y niebla.
-3. Cámara que recorre una ruta (lo que hay en `_borradores/inmersivo.html`).
+3. Cámara que recorre una ruta (lo que hay en `inmersivo.html`).
 4. Efectos de post-procesado (bloom, aberración, grano).
 5. Modelos propios desde Blender (`.glb`) en lugar de formas básicas.
 6. Optimización y pruebas en celular.
@@ -51,7 +51,7 @@ viaja a medida que haces scroll. Elementos que le dan el aspecto profesional:
 
 **SEO**
 - El 3D **no reemplaza** el contenido: el valor para buscadores y AdSense está en las guías escritas.
-  Por eso `_borradores/inmersivo.html` está en `noindex` y es una **puerta de entrada de marca**, no el sitio.
+  Por eso `inmersivo.html` es una **puerta de entrada de marca**, no el sitio.
 - Mantener las páginas de contenido rápidas y simples.
 
 **Seguridad y privacidad (ya aplicado en el sitio)**
@@ -64,10 +64,34 @@ Una versión con 3 o 4 escenas, estilo propio y buena atmósfera **sí es alcanz
 Lo que más sube la calidad percibida, en orden: dirección de arte (paleta y coherencia) > modelos propios >
 movimiento suave > efectos.
 
-## 6. Qué contiene la prueba (`_borradores/inmersivo.html`)
-- Terreno nevado con montañas, astrolabio de anillos con luz interior, pedestal, cristales de hielo y nieve.
-- 4 capítulos de texto que aparecen de a uno según el scroll.
-- Todo procedural: **no usa modelos ni imágenes externas**.
+## 6. Qué contiene el recorrido 3D (`inmersivo.html`)
+Seis escenas con significado, unidas por una cámara que viaja con el scroll:
+
+| Sección | Escena 3D | Qué significa |
+|---|---|---|
+| Portada | Astrolabio sobre pedestal, aguja roja del logo | La marca: una brújula |
+| Inmigración | Puerta con portal de luz, 4 marcadores, avión de papel | Los 4 pasos hacia la llegada |
+| Vivir en Quebec | Pueblo con casas, iglesia, farolas y lago helado | El primer mes en Quebec |
+| Pausa 1 | Plano viajero entre escenas + espacio de publicidad | Respiro |
+| Dinero y vivienda | Torres de cristal con línea de tendencia y monedas | Datos clave con fuente |
+| Aprende | Cristales bajo una aurora con luciérnagas de ideas | Entender con calma |
+| Pausa 2 | Plano viajero + espacio de publicidad | Respiro |
+| Cierre | El astrolabio al amanecer | Empieza por donde estés |
+
+### Lenguaje de cámara (cómo se logra el aspecto "cine")
+- **Dos planos por sección** (inicio y fin): la cámara avanza lento mientras lees, y entre secciones hace una pequeña grúa.
+- **Lente**: teleobjetivo en la portada (28–34°, imagen "comprimida"), gran angular al acercarse (hasta 46°).
+- **Enfoque**: profundidad de campo; el foco siempre cae sobre el sujeto de la escena y el fondo se desenfoca.
+- **Luz**: cada sección tiene su "hora" (azul, dorado, atardecer, noche, aurora, amanecer) que se mezcla suavemente.
+- **Composición**: el sujeto se desplaza a un lado para dejar sitio al panel (y hacia arriba en el celular).
+- **Acabado**: sombras suaves, reflejos, brillo (bloom), grano fino, viñeta ligera, aberración cromática solo al scrollear rápido, balanceo de mano casi imperceptible.
+- **Calidad adaptable**: si el equipo va lento, baja solo el enfoque y la resolución, luego sombras y brillo.
+
+### Archivos
+- `inmersivo.html` y `inmersivo.css`: la página (HTML real, accesible, con paneles y opciones).
+- `js/inmersivo.js`: el motor ya compilado (no editar a mano).
+- `_herramientas/3d/src/`: código fuente (`mundo.js`, `escenas.js`, `main.js`, `util.js`).
+- Prueba de calidad: añade `?calidad=max` a la URL para forzar todos los efectos.
 
 ### Cómo recompilar si cambias la escena (opcional, requiere Node.js)
 ```
@@ -75,10 +99,10 @@ cd _herramientas/3d
 npm install
 npm run build
 ```
-Genera `js/inmersivo.js`. Si no tocas la escena, no necesitas hacer nada.
 
 ## 7. Siguientes pasos sugeridos
-1. Ver la prueba en tu celular y decidir la dirección de arte (¿hielo? ¿montañas de Quebec? ¿cielo estrellado?).
-2. Aprender lo básico de Blender y reemplazar el astrolabio por un modelo propio.
-3. Sonido ambiente opcional (apagado por defecto, como en el video).
-4. Decidir si la prueba pasa a ser la portada o una página aparte enlazada desde la portada.
+1. Verlo en tu celular y decidir ajustes de arte (colores de cada hora, ritmo del scroll).
+2. Reemplazar formas procedurales por modelos propios de Blender (`.glb`) donde más importe (astrolabio, casas).
+3. Sonido ambiente opcional (apagado por defecto).
+4. Activar AdSense siguiendo `ADSENSE-ACTIVAR.md`.
+5. Decidir si el recorrido pasa a ser la portada del sitio o una puerta de entrada enlazada.
